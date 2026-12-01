@@ -95,7 +95,7 @@
     "tsx": "^4.23.1",
     "turndown": "7.2.4",
     "typescript": "^5.8.3",
-    "vercel": "^65.9.0"
+    "vercel": "^66.6.0"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.9.5"
