@@ -43,7 +43,7 @@
     "@react-three/drei": "^9.106.0",
     "@react-three/fiber": "^8.16.7",
     "@react-three/postprocessing": "^2.16.2",
-    "@shikijs/twoslash": "^4.4.3",
+    "@shikijs/twoslash": "^4.6.0",
     "@tailwindcss/vite": "^4.3.1",
     "@types/mdast": "^4.0.4",
     "@types/react": "^18.3.3",
