@@ -16,6 +16,8 @@ import {
   remarkMdxReadingTimePlugin,
 } from "./readingTimePlugin";
 import { urlOutsideOfPagesDirPlugin } from "./urlOutsideOfPagesDirPlugin";
+import { markLinkedImagesPlugin } from "./markLinkedImagesPlugin";
+import { unwrapFigcaptionPlugin } from "./unwrapFigcaptionPlugin";
 import { xeetPlugin } from "./xeetPlugin";
 
 export const remarkPlugins = (projectDir: string): RemarkPlugins => {
@@ -40,7 +42,11 @@ export const remarkPlugins = (projectDir: string): RemarkPlugins => {
   );
 };
 
-export const rehypePlugins: RehypePlugins = checkOptions([asidesPlugin, {}]);
+export const rehypePlugins: RehypePlugins = checkOptions(
+  [asidesPlugin, {}],
+  unwrapFigcaptionPlugin,
+  markLinkedImagesPlugin,
+);
 
 /**
  * Adds autocomplete and typechecking to plugin tuples.

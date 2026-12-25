@@ -62,6 +62,11 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test comments and migrations
+        run: |
+          pnpm test:comments-unit
+          node --test .github/scripts/migrate-comments.test.mjs
+
       - name: Detect UI anti-patterns
         run: pnpm impeccable detect src
 
@@ -95,6 +100,8 @@ jobs:
         run:
           node .github/scripts/deploy.mjs --token=${{ secrets.VERCEL_TOKEN }}
           --prod
+        env:
+          COMMENTS_DATABASE_AUTH_TOKEN: ${{ secrets.COMMENTS_DATABASE_AUTH_TOKEN }}
 
       - name: Deploy Preview to Vercel
         id: deploy-preview
@@ -151,6 +158,14 @@ jobs:
           initial-status: success
     outputs:
       deployment: ${{ env.DEPLOYMENT_ALIAS || env.PRODUCTION_HOSTNAME }}
+
+  production-webmentions:
+    needs: build-and-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    uses: ./.github/workflows/webmentions.yml
+    secrets:
+      COMMENTS_DATABASE_URL: ${{ secrets.COMMENTS_DATABASE_URL }}
+      COMMENTS_DATABASE_AUTH_TOKEN: ${{ secrets.COMMENTS_DATABASE_AUTH_TOKEN }}
 
   lighthouse:
     needs: build-and-deploy

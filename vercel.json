@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "rewrites": [
+    { "source": "/comments/:id", "destination": "/api/comment?id=:id" },
+    { "source": "/mcp", "destination": "/api/mcp" }
+  ],
   "headers": [
     {
       "source": "/:path(.*\\.md)",

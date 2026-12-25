@@ -47,6 +47,7 @@ export interface PostFrontmatter {
    */
   readingTime: ReadTimeResults;
   /** Never rendered, including in dev. */
+  comments?: boolean;
   hidden?: boolean;
   /** Hidden in PROD, visible in dev. */
   draft?: boolean;

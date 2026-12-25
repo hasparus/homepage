@@ -3,7 +3,7 @@
     "jsx": "react-jsx",
     "target": "ESNext",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
     "noUncheckedIndexedAccess": true
   },

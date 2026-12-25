@@ -8,12 +8,21 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
 import type { ShikiTransformer } from "shiki";
 
 import { rehypePlugins, remarkPlugins } from "./src/build-time";
 import { getHiddenPostUrls } from "./src/build-time/hiddenPostUrls";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+const commentsEnv = loadEnv(
+  process.env.NODE_ENV ?? "development",
+  __dirname,
+  "COMMENTS_DATABASE_",
+);
+const commentsConfigured = Boolean(
+  commentsEnv.COMMENTS_DATABASE_URL && commentsEnv.COMMENTS_DATABASE_AUTH_TOKEN,
+);
 
 // Production URL
 const hostname = "haspar.us";
@@ -103,6 +112,7 @@ export default defineConfig({
       ],
     },
     define: {
+      __COMMENTS_CONFIGURED__: JSON.stringify(commentsConfigured),
       "import.meta.env.PUBLIC_URL": JSON.stringify(makePublicURL()),
     },
   },
