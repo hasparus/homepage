@@ -31,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
     "## About this site",
     "",
     "- [About](https://haspar.us/about/): Author and site background.",
+    "- [Projects](https://haspar.us/projects/): Selected projects.",
     "- [Contact](https://haspar.us/contact/): Published contact channels.",
     "- [Privacy](https://haspar.us/privacy/): Hosting, analytics, and contact information.",
     "",
