@@ -27,7 +27,7 @@
     "webmentions:sync": "tsx src/server/comments/runWebmentions.tsx"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.5",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.1.2",
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
@@ -100,7 +100,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "esbuild": "0.28.1",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "impeccable": "4.13.21",
     "linkedom": "0.18.13",
     "prettier": "^3.10.1",
