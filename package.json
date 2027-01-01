@@ -58,7 +58,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.11.0",
     "@xeet/core": "0.1.0",
-    "astro": "^7.4.7",
+    "astro": "^7.5.4",
     "astro-eslint-parser": "^3.2.0",
     "cheerio": "1.2.0",
     "eslint-plugin-markdown": "^5.0.0",
