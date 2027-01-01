@@ -101,7 +101,7 @@
     "ajv-formats": "3.0.1",
     "esbuild": "0.28.1",
     "eslint": "^10.15.0",
-    "impeccable": "4.10.0",
+    "impeccable": "4.13.21",
     "linkedom": "0.18.13",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "0.14.0",
